@@ -1,4 +1,5 @@
 import { evaluate, daysLeft, todayInIndia } from './match.js';
+import { datePicker } from './datepicker.js';
 
 const root = document.body.dataset.root;
 const today = todayInIndia();
@@ -68,6 +69,23 @@ function card({ e, days }) {
     button);
 }
 
+async function share(list, note) {
+  const lines = list.slice(0, 5).map((x) => `• ${name(x.e)}: ${date(x.e.last_date)}`);
+  if (list.length > 5) lines.push(t('sharemore', { n: list.length - 5 }));
+  if (document.querySelector('.sample')) lines.unshift(t('sharesample'));
+  const url = location.protocol.startsWith('http') ? `\n${new URL(root, location.href)}` : '';
+  const text = `${t('sharetitle')}\n${lines.join('\n')}${url}`;
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); note.textContent = t('copied'); } catch { note.textContent = t('copyfail'); }
+}
+
+function shareBlock(list) {
+  const note = el('p', { class: 'hint center', role: 'status' }, t('sharenote'));
+  return el('div', {}, el('button', { type: 'button', class: 'ghost share', onclick: () => share(list, note) }, t('share')), note);
+}
+
 function renderResults() {
   const box = document.getElementById('results');
   if (!box || !profile) return;
@@ -102,7 +120,8 @@ function renderResults() {
     !wide && list.length > shown && el('button', { type: 'button', class: 'ghost', onclick: () => { shown += PER_PAGE; renderResults(); } }, t('showmore')),
     wide && pages > 1 && el('nav', { class: 'pages', 'aria-label': 'Pages' }, Array.from({ length: pages }, (_, i) => el('button', {
       type: 'button', 'aria-current': page === i + 1 ? 'page' : null, onclick: () => { page = i + 1; renderResults(); },
-    }, String(i + 1))))),
+    }, String(i + 1)))),
+    yes.length > 0 && shareBlock(yes)),
     check.length && el('div', { class: 'warn' }, el('strong', {}, t('check')), el('ul', {}, check.map(item))),
     no.length && el('details', { class: 'no' }, el('summary', {}, t('noteligible', { n: no.length })), el('ul', {}, no.map(item))),
   );
@@ -134,6 +153,7 @@ function renderExam() {
 }
 
 const form = document.getElementById('details');
+const picker = form && datePicker(form.querySelector('.datebox'), { today, lang: () => lang, t });
 
 function readForm() {
   const f = new FormData(form);
@@ -152,6 +172,7 @@ function fillForm(p) {
     else if (input.type === 'checkbox') input.checked = !!p[input.name];
     else input.value = p[input.name] ?? '';
   }
+  picker.refresh();
 }
 
 function applyLanguage() {
@@ -159,6 +180,7 @@ function applyLanguage() {
   for (const node of document.querySelectorAll('[data-i18n]')) node.textContent = t(node.dataset.i18n, JSON.parse(node.dataset.v || '{}'));
   for (const node of document.querySelectorAll('[data-en]')) node.textContent = node.dataset[lang];
   for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+  picker?.refresh();
   renderResults();
   renderExam();
 }
@@ -170,8 +192,7 @@ for (const b of document.querySelectorAll('[data-lang]')) {
 const hero = document.querySelector('.hero');
 if (form) {
   if (profile) hero.classList.add('compact');
-  document.getElementById('edit').addEventListener('click', () => { hero.classList.remove('compact'); form.elements.dob.focus(); });
-  form.elements.dob.max = today;
+  document.getElementById('edit').addEventListener('click', () => { hero.classList.remove('compact'); picker.focus(); });
   if (profile) fillForm(profile);
   form.addEventListener('submit', (event) => {
     event.preventDefault();

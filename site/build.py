@@ -71,7 +71,11 @@ def home():
     <button type="button" class="cta" id="edit">{t("edit")}<span class="beam" aria-hidden="true"></span></button>
   </div>
   <form id="details" class="glass" novalidate>
-    <label class="field">{t("dob", "span", "lab")}<input type="date" name="dob" min="1950-01-01" required></label>
+    <div class="datebox">{t("dob", "span", "lab")}
+      <button type="button" class="datefield" aria-haspopup="true" aria-expanded="false">{t("pickdate")}<i aria-hidden="true"></i></button>
+      <div class="calendar" hidden></div>
+      <input type="hidden" name="dob">
+    </div>
     <fieldset>{t("qual", "legend", "lab")}<div class="chips two">{radios("qual", ["10th", "12th", "diploma", "graduation", "pg", "professional"], "q_", ["graduation"])}</div>
       <label class="tick"><input type="checkbox" name="finalYear">{t("finalyear")}</label></fieldset>
     <fieldset>{t("category", "legend", "lab")}<div class="chips five">{radios("category", ["General", "EWS", "OBC", "SC", "ST"], "c_", ["General"])}</div>{t("obcnote", "p", "hint")}</fieldset>
@@ -181,7 +185,7 @@ def build(data_file, out=HERE / "dist", production=False):
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(content, encoding="utf-8", newline="")
 
-    write("index.html", page("Sarkari Selection: bank and insurance exams you can apply for", home(), "./", sample))
+    write("index.html", page("Sarkari Selection: exams you can apply for", home(), "./", sample))
     for e in data["exams"]:
         write(f"exam/{e['id']}/index.html", page(f"{e['name']['en']} | Sarkari Selection", detail(e), "../../", sample))
         write(f"exam/{e['id']}/last-date.ics", ics(e, sample))
