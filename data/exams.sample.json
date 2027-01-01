@@ -1,0 +1,657 @@
+{
+ "sample": true,
+ "exams": [
+  {
+   "id": "sample-bank-po",
+   "family": "banking",
+   "body": "Sample Bank",
+   "name": {
+    "en": "Sample Bank Probationary Officer",
+    "hi": "नमूना बैंक प्रोबेशनरी ऑफ़िसर"
+   },
+   "added_on": "2026-12-31",
+   "open_from": "2026-12-15",
+   "last_date": "2027-01-06",
+   "vacancies": 2000,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-insurance-ao",
+   "family": "insurance",
+   "body": "Sample Life Insurer",
+   "name": {
+    "en": "Sample Life Insurance Officer",
+    "hi": "नमूना जीवन बीमा अधिकारी"
+   },
+   "added_on": "2026-12-20",
+   "open_from": "2026-12-15",
+   "last_date": "2027-01-18",
+   "vacancies": 840,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-bank-assistant",
+   "family": "banking",
+   "body": "Sample Central Bank",
+   "name": {
+    "en": "Sample Central Bank Assistant",
+    "hi": "नमूना केंद्रीय बैंक असिस्टेंट"
+   },
+   "added_on": "2026-12-31",
+   "open_from": "2026-12-15",
+   "last_date": "2027-01-27",
+   "vacancies": 950,
+   "age": {
+    "min": 20,
+    "max": 28,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-rural-assistant",
+   "family": "banking",
+   "body": "Sample Rural Bank",
+   "name": {
+    "en": "Sample Rural Bank Office Assistant",
+    "hi": "नमूना ग्रामीण बैंक ऑफ़िस असिस्टेंट"
+   },
+   "added_on": "2026-12-18",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-01",
+   "vacancies": 3000,
+   "age": {
+    "min": 18,
+    "max": 28,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-bank-clerk",
+   "family": "banking",
+   "body": "Sample Bank",
+   "name": {
+    "en": "Sample Bank Clerk",
+    "hi": "नमूना बैंक क्लर्क"
+   },
+   "added_on": "2026-12-18",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-04",
+   "vacancies": 5000,
+   "age": {
+    "min": 20,
+    "max": 28,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-general-ao",
+   "family": "insurance",
+   "body": "Sample General Insurer",
+   "name": {
+    "en": "Sample General Insurance Officer",
+    "hi": "नमूना साधारण बीमा अधिकारी"
+   },
+   "added_on": "2026-12-18",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-09",
+   "vacancies": 200,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-marks-officer",
+   "family": "insurance",
+   "body": "Sample Assurance",
+   "name": {
+    "en": "Sample Assurance Officer",
+    "hi": "नमूना एश्योरेंस अधिकारी"
+   },
+   "added_on": "2026-12-22",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-11",
+   "vacancies": 150,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": 60,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-it-officer",
+   "family": "banking",
+   "body": "Sample Bank",
+   "name": {
+    "en": "Sample Bank Specialist Officer",
+    "hi": "नमूना बैंक विशेषज्ञ अधिकारी"
+   },
+   "added_on": "2026-12-22",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-14",
+   "vacancies": 300,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-general-assistant",
+   "family": "insurance",
+   "body": "Sample General Insurer",
+   "name": {
+    "en": "Sample Insurance Assistant",
+    "hi": "नमूना बीमा असिस्टेंट"
+   },
+   "added_on": "2026-12-22",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-18",
+   "vacancies": 300,
+   "age": {
+    "min": 18,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-re-officer",
+   "family": "insurance",
+   "body": "Sample Reinsurer",
+   "name": {
+    "en": "Sample Reinsurance Officer",
+    "hi": "नमूना पुनर्बीमा अधिकारी"
+   },
+   "added_on": "2026-12-28",
+   "open_from": "2026-12-15",
+   "last_date": "2027-02-25",
+   "vacancies": 80,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-development-officer",
+   "family": "insurance",
+   "body": "Sample Life Insurer",
+   "name": {
+    "en": "Sample Development Officer",
+    "hi": "नमूना विकास अधिकारी"
+   },
+   "added_on": "2026-12-28",
+   "open_from": "2026-12-15",
+   "last_date": "2027-03-02",
+   "vacancies": 1200,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": null,
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-coop-clerk",
+   "family": "banking",
+   "body": "Sample Co-operative Bank",
+   "name": {
+    "en": "Sample Co-operative Bank Clerk",
+    "hi": "नमूना सहकारी बैंक क्लर्क"
+   },
+   "added_on": "2026-12-28",
+   "open_from": "2026-12-15",
+   "last_date": "2027-03-08",
+   "vacancies": 400,
+   "age": {
+    "min": 18,
+    "max": 35,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  }
+ ]
+}
