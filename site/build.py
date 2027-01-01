@@ -1,5 +1,5 @@
 """Builds the static site into site/dist.  python site/build.py [data file] [--production]"""
-import html, json, shutil, sys
+import html, json, os, shutil, sys
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -94,7 +94,23 @@ def home():
 </main>"""
 
 
-def detail(e):
+def reminder(e, site_key):
+    """The form appears only once a Turnstile site key (a public value) is set for the build."""
+    if not site_key:
+        return t("remind_soon", "p", "night")
+    return f"""<form id="remind" class="night" novalidate>
+  {t("remind_title", "h2", "serif")}
+  <input type="email" name="email" required maxlength="254" autocomplete="email" aria-label="Email" placeholder="you@example.com">
+  <label class="tick"><input type="checkbox" name="adult" required>{t("adult")}</label>
+  <div class="cf-turnstile" data-sitekey="{esc(site_key)}"></div>
+  <button class="ghost" type="submit">{t("remind_btn")}</button>
+  <p role="status" id="remindnote"></p>
+  {t("remind_privacy", "p", "fine")}
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>"""
+
+
+def detail(e, site_key=""):
     unknown = t("unknown", "p")
     age = e.get("age") or {}
     if age.get("cutoff") and age.get("min") is not None and age.get("max") is not None:
@@ -131,7 +147,7 @@ def detail(e):
 </div>
 <p id="closed" class="pill" hidden data-i18n="closed">{esc(S["closed"][0])}</p>
 {t("checked_hand" if e.get("checked_by_hand") else "checked_auto", "p", "hint center", date_date=e["checked_on"])}
-{t("remind_soon", "p", "night")}
+{reminder(e, site_key)}
 </main>"""
 
 
@@ -171,7 +187,7 @@ def check(data):
                 raise ValueError(f"{e['id']}: {key} must be an https link")
 
 
-def build(data_file, out=HERE / "dist", production=False):
+def build(data_file, out=HERE / "dist", production=False, site_key=""):
     data = json.loads(Path(data_file).read_text(encoding="utf-8"))
     sample = bool(data.get("sample"))
     if production and sample:
@@ -187,9 +203,9 @@ def build(data_file, out=HERE / "dist", production=False):
 
     write("index.html", page("Sarkari Selection: exams you can apply for", home(), "./", sample))
     for e in data["exams"]:
-        write(f"exam/{e['id']}/index.html", page(f"{e['name']['en']} | Sarkari Selection", detail(e), "../../", sample))
+        write(f"exam/{e['id']}/index.html", page(f"{e['name']['en']} | Sarkari Selection", detail(e, site_key), "../../", sample))
         write(f"exam/{e['id']}/last-date.ics", ics(e, sample))
-    for slug, key, parts in [("privacy", "privacy", ["p1", "p2"]), ("about", "about", ["a1", "a2", "a3"])]:
+    for slug, key, parts in [("privacy", "privacy", ["p1", "p2"] + (["p3"] if site_key else [])), ("about", "about", ["a1", "a2", "a3"])]:
         body = f'<main class="narrow wrap prose">{t(key, "h1", "serif")}{"".join(t(p, "p") for p in parts)}</main>'
         write(f"{slug}/index.html", page(f"{S[key][0]} | Sarkari Selection", body, "../", sample))
     write("exams.json", json.dumps(data["exams"], ensure_ascii=False))
@@ -199,5 +215,6 @@ def build(data_file, out=HERE / "dist", production=False):
 
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if a != "--production"]
-    out = build(args[0] if args else HERE.parent / "data" / "exams.sample.json", production="--production" in sys.argv)
+    out = build(args[0] if args else HERE.parent / "data" / "exams.sample.json", production="--production" in sys.argv,
+                site_key=os.environ.get("TURNSTILE_SITE_KEY", ""))
     print(f"Built {out}")

@@ -142,6 +142,8 @@ function renderExam() {
   const exam = main && exams.find((e) => e.id === main.dataset.exam);
   if (!exam) return;
   const closed = daysLeft(exam.last_date, today) < 0;
+  const remindBox = document.getElementById('remind');
+  if (remindBox) remindBox.hidden = closed;
   document.getElementById('actions').querySelector('.cta').hidden = closed;
   document.getElementById('closed').hidden = !closed;
   if (!profile) return;
@@ -184,6 +186,28 @@ function applyLanguage() {
   renderResults();
   renderExam();
 }
+
+const remindForm = document.getElementById('remind');
+remindForm?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const note = document.getElementById('remindnote');
+  const button = remindForm.querySelector('button');
+  const data = new FormData(remindForm);
+  const body = {
+    exam: document.querySelector('[data-exam]').dataset.exam, email: data.get('email'),
+    adult: data.has('adult'), token: data.get('cf-turnstile-response'),
+  };
+  if (!remindForm.checkValidity() || !body.token) { note.textContent = t('remind_bad'); return; }
+  button.disabled = true;
+  try {
+    const res = await fetch(`${root}api/interest`, { method: 'POST', body: JSON.stringify(body) });
+    note.textContent = t(res.ok ? 'remind_sent' : res.status === 503 ? 'remind_soon' : 'remind_fail');
+  } catch {
+    note.textContent = t('remind_fail');
+  }
+  button.disabled = false;
+  window.turnstile?.reset();
+});
 
 for (const b of document.querySelectorAll('[data-lang]')) {
   b.addEventListener('click', () => { lang = b.dataset.lang; save('lang', lang); applyLanguage(); });

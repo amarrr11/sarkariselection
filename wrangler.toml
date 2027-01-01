@@ -1,0 +1,24 @@
+# Cloudflare setup. Nothing is deployed until you run `npx wrangler deploy` with your own account.
+name = "sarkariselection"
+main = "worker/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "site/dist"
+binding = "ASSETS"
+
+[triggers]
+crons = ["30 3 * * *"]   # 9:00 in India
+
+[[d1_databases]]
+binding = "DB"
+database_name = "sarkariselection"
+database_id = "REPLACE_AFTER_CREATING_THE_DATABASE"
+
+[vars]
+SITE_URL = ""            # e.g. https://your-domain
+MAIL_FROM = ""           # e.g. Sarkari Selection <reminders@your-domain>
+MAX_MAILS_PER_DAY = "90"
+
+# Secrets are added with `npx wrangler secret put NAME`, never written here:
+#   RESEND_API_KEY, TURNSTILE_SECRET, HASH_SALT
