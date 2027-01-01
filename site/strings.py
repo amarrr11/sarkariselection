@@ -15,6 +15,7 @@ S = {
  "exams": ("Exams", "परीक्षाएँ"), "f_banking": ("Banking", "बैंकिंग"), "f_insurance": ("Insurance", "बीमा"),
  "more": ("More filters", "और फ़िल्टर"), "marks": ("Marks in your qualification (%)", "आपकी पढ़ाई में अंक (%)"),
  "disability": ("I have a benchmark disability", "मुझे बेंचमार्क दिव्यांगता है"), "exservice": ("I am an ex-serviceman", "मैं भूतपूर्व सैनिक हूँ"),
+ "edit": ("Change details", "जानकारी बदलें"),
  "show": ("Show my exams", "मेरी परीक्षाएँ दिखाएँ"),
  "private": ("No sign-up. Your details stay on this device.", "साइन-अप नहीं। आपकी जानकारी इसी डिवाइस में रहती है।"),
  "needdob": ("Enter your date of birth and choose at least one exam type.", "अपनी जन्म तिथि भरें और कम से कम एक परीक्षा प्रकार चुनें।"),

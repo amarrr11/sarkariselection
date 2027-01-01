@@ -66,6 +66,10 @@ def home():
 <section class="hero wrap">
   {t("headline", "h1", "serif")}
   {t("sub", "p", "sub")}
+  <div id="bar" class="glass" hidden>
+    <dl></dl>
+    <button type="button" class="cta" id="edit">{t("edit")}<span class="beam" aria-hidden="true"></span></button>
+  </div>
   <form id="details" class="glass" novalidate>
     <label class="field">{t("dob", "span", "lab")}<input type="date" name="dob" min="1950-01-01" required></label>
     <fieldset>{t("qual", "legend", "lab")}<div class="chips two">{radios("qual", ["10th", "12th", "diploma", "graduation", "pg", "professional"], "q_", ["graduation"])}</div>

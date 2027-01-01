@@ -652,6 +652,116 @@
    "apply_url": "https://example.com/apply",
    "checked_on": "2027-01-01",
    "checked_by_hand": false
+  },
+  {
+   "id": "sample-post-bank-officer",
+   "family": "banking",
+   "body": "Sample Post Bank",
+   "name": {
+    "en": "Sample Post Bank Officer",
+    "hi": "नमूना डाक बैंक अधिकारी"
+   },
+   "added_on": "2026-12-28",
+   "open_from": "2026-12-15",
+   "last_date": "2027-03-12",
+   "vacancies": 250,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
+  },
+  {
+   "id": "sample-health-insurance-officer",
+   "family": "insurance",
+   "body": "Sample Health Insurer",
+   "name": {
+    "en": "Sample Health Insurance Officer",
+    "hi": "नमूना स्वास्थ्य बीमा अधिकारी"
+   },
+   "added_on": "2026-12-28",
+   "open_from": "2026-12-15",
+   "last_date": "2027-03-18",
+   "vacancies": 120,
+   "age": {
+    "min": 21,
+    "max": 30,
+    "cutoff": "2027-04-01",
+    "relax": {
+     "OBC": 3,
+     "SC": 5,
+     "ST": 5
+    }
+   },
+   "qualification": {
+    "accepts": [
+     "graduation",
+     "pg",
+     "professional"
+    ],
+    "final_year_ok": false
+   },
+   "min_marks": null,
+   "fee": {
+    "General": 750,
+    "EWS": 750,
+    "OBC": 750,
+    "SC": 0,
+    "ST": 0
+   },
+   "stages": {
+    "en": [
+     "Preliminary exam: English, maths, reasoning",
+     "Main exam",
+     "Interview"
+    ],
+    "hi": [
+     "प्रारंभिक परीक्षा: अंग्रेज़ी, गणित, रीज़निंग",
+     "मुख्य परीक्षा",
+     "इंटरव्यू"
+    ]
+   },
+   "notice_url": "https://example.com/notice",
+   "apply_url": "https://example.com/apply",
+   "checked_on": "2027-01-01",
+   "checked_by_hand": false
   }
  ]
 }

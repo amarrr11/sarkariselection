@@ -16,7 +16,7 @@ class BuildTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             out = build.build(SAMPLE, Path(tmp) / "dist")
             pages = list(out.rglob("index.html"))
-            self.assertEqual(len(pages), 1 + 12 + 2)
+            self.assertEqual(len(pages), 1 + 14 + 2)
             for p in pages:
                 text = p.read_text(encoding="utf-8")
                 self.assertIn("Not a government site", text)

@@ -87,11 +87,13 @@ function renderResults() {
   const no = open.filter((x) => x.status === 'no');
   const item = (x) => el('li', {}, el('a', { href: link(x.e) }, name(x.e)), ': ', x.reasons.map(why).join(' '));
 
+  renderBar();
   box.replaceChildren(
     next && el('div', { class: 'night next' },
       el('span', {}, t('next')),
       next.days === 0 ? el('strong', {}, t('today')) : el('span', {}, el('b', { class: 'serif' }, String(next.days)), ' ', t('daysfor')),
       el('strong', {}, name(next.e)), el('span', {}, t('applyby', { date_date: next.e.last_date }))),
+    el('div', { class: 'main' },
     el('h2', { class: 'serif' }, t('count', { n: yes.length })),
     el('div', { class: 'tabs' }, ['all', 'saved', 'new'].map((k) => el('button', {
       type: 'button', 'aria-pressed': String(tab === k), onclick: () => { tab = k; page = 1; shown = PER_PAGE; renderResults(); },
@@ -100,11 +102,20 @@ function renderResults() {
     !wide && list.length > shown && el('button', { type: 'button', class: 'ghost', onclick: () => { shown += PER_PAGE; renderResults(); } }, t('showmore')),
     wide && pages > 1 && el('nav', { class: 'pages', 'aria-label': 'Pages' }, Array.from({ length: pages }, (_, i) => el('button', {
       type: 'button', 'aria-current': page === i + 1 ? 'page' : null, onclick: () => { page = i + 1; renderResults(); },
-    }, String(i + 1)))),
+    }, String(i + 1))))),
     check.length && el('div', { class: 'warn' }, el('strong', {}, t('check')), el('ul', {}, check.map(item))),
     no.length && el('details', { class: 'no' }, el('summary', {}, t('noteligible', { n: no.length })), el('ul', {}, no.map(item))),
   );
   box.hidden = false;
+}
+
+function renderBar() {
+  const rows = [
+    ['dob', date(profile.dob)], ['qual', t('q_' + profile.qual)], ['category', t('c_' + profile.category)],
+    ['exams', profile.families.map((f) => t('f_' + f)).join(', ')],
+  ];
+  document.querySelector('#bar dl').replaceChildren(...rows.map(([k, v]) => el('div', {}, el('dt', {}, t(k)), el('dd', {}, v))));
+  document.getElementById('bar').hidden = false;
 }
 
 function renderExam() {
@@ -156,7 +167,10 @@ for (const b of document.querySelectorAll('[data-lang]')) {
   b.addEventListener('click', () => { lang = b.dataset.lang; save('lang', lang); applyLanguage(); });
 }
 
+const hero = document.querySelector('.hero');
 if (form) {
+  if (profile) hero.classList.add('compact');
+  document.getElementById('edit').addEventListener('click', () => { hero.classList.remove('compact'); form.elements.dob.focus(); });
   form.elements.dob.max = today;
   if (profile) fillForm(profile);
   form.addEventListener('submit', (event) => {
@@ -166,9 +180,10 @@ if (form) {
     document.getElementById('formerror').hidden = !bad;
     if (bad) return;
     profile = p; page = 1; shown = PER_PAGE;
+    hero.classList.add('compact');
     save('profile', p);
     renderResults();
-    document.getElementById('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    document.getElementById(matchMedia('(min-width: 900px)').matches ? 'bar' : 'results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
   matchMedia('(min-width: 760px)').addEventListener('change', renderResults);
 }
