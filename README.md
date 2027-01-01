@@ -18,7 +18,7 @@ Bank and insurance exam eligibility check, in English and Hindi. It currently us
 
 `python3 site/build.py data.json --production` refuses sample data.
 
-Not built yet: review form, and joining the notice reader to the site data.
+Not built yet: finding new notices automatically, the review form and email, and putting reader results on the site.
 
 ## Email reminders (not switched on)
 
@@ -28,3 +28,8 @@ The code is in `worker/`. Switching it on needs a domain and your own Cloudflare
 2. Fill `SITE_URL` and `MAIL_FROM` in `wrangler.toml`.
 3. `npx wrangler secret put RESEND_API_KEY` (same for `TURNSTILE_SECRET` and `HASH_SALT`).
 4. `TURNSTILE_SITE_KEY=... python3 site/build.py data.json --production`, then `npx wrangler deploy`.
+
+
+## Notice reader
+
+Reads one notice with two OpenAI calls and keeps only values that both readings agree on and that code can find in the quoted line. Add the `OPENAI_API_KEY` secret (Settings > Secrets and variables > Actions), set a monthly spending limit in your OpenAI account, then run **Actions > Read a notice** with an official PDF link (the button appears once this code is on the `main` branch). The model can be changed with the repository variable `OPENAI_MODEL`. It has not yet been tried on a real notice.

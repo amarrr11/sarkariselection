@@ -1,0 +1,23 @@
+# Run by hand: Actions > Read a notice > Run workflow. Needs the secret OPENAI_API_KEY.
+name: Read a notice
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "Link to an official notice PDF"
+        required: true
+permissions:
+  contents: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r pipeline/requirements.txt
+      - run: python pipeline/read_notice.py "$NOTICE_URL" --out result.json && cat result.json
+        env:
+          NOTICE_URL: ${{ inputs.url }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
