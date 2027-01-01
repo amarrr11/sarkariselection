@@ -1,0 +1,19 @@
+name: Fetch test
+on:
+  workflow_dispatch:
+  push:
+    paths: ["pipeline/**", ".github/workflows/fetch-test.yml"]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          set -o pipefail
+          python pipeline/fetch_test.py | tee -a "$GITHUB_STEP_SUMMARY"

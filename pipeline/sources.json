@@ -1,0 +1,11 @@
+[
+  {"body": "IBPS", "family": "banking", "url": "https://www.ibps.in/", "confirmed": false},
+  {"body": "SBI", "family": "banking", "url": "https://sbi.bank.in/web/careers/current-openings", "confirmed": false},
+  {"body": "RBI", "family": "banking", "url": "https://opportunities.rbi.org.in/Scripts/Vacancies.aspx", "confirmed": false},
+  {"body": "LIC", "family": "insurance", "url": "https://licindia.in/careers", "confirmed": false},
+  {"body": "New India Assurance", "family": "insurance", "url": "https://www.newindia.co.in/", "confirmed": false},
+  {"body": "United India", "family": "insurance", "url": "https://uiic.co.in/", "confirmed": false},
+  {"body": "National Insurance", "family": "insurance", "url": "https://nationalinsurance.nic.co.in/", "confirmed": false},
+  {"body": "Oriental Insurance", "family": "insurance", "url": "https://orientalinsurance.org.in/", "confirmed": false},
+  {"body": "GIC Re", "family": "insurance", "url": "https://www.gicre.in/en/people-resources/career-en", "confirmed": false}
+]
