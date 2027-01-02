@@ -69,23 +69,6 @@ function card({ e, days }) {
     button);
 }
 
-async function share(list, note) {
-  const lines = list.slice(0, 5).map((x) => `• ${name(x.e)}: ${date(x.e.last_date)}`);
-  if (list.length > 5) lines.push(t('sharemore', { n: list.length - 5 }));
-  if (document.querySelector('.sample')) lines.unshift(t('sharesample'));
-  const url = location.protocol.startsWith('http') ? `\n${new URL(root, location.href)}` : '';
-  const text = `${t('sharetitle')}\n${lines.join('\n')}${url}`;
-  if (navigator.share) {
-    try { await navigator.share({ text }); return; } catch (error) { if (error.name === 'AbortError') return; }
-  }
-  try { await navigator.clipboard.writeText(text); note.textContent = t('copied'); } catch { note.textContent = t('copyfail'); }
-}
-
-function shareBlock(list) {
-  const note = el('p', { class: 'hint center', role: 'status' }, t('sharenote'));
-  return el('div', {}, el('button', { type: 'button', class: 'ghost share', onclick: () => share(list, note) }, t('share')), note);
-}
-
 function renderResults() {
   const box = document.getElementById('results');
   if (!box || !profile) return;
@@ -120,8 +103,7 @@ function renderResults() {
     !wide && list.length > shown && el('button', { type: 'button', class: 'ghost', onclick: () => { shown += PER_PAGE; renderResults(); } }, t('showmore')),
     wide && pages > 1 && el('nav', { class: 'pages', 'aria-label': 'Pages' }, Array.from({ length: pages }, (_, i) => el('button', {
       type: 'button', 'aria-current': page === i + 1 ? 'page' : null, onclick: () => { page = i + 1; renderResults(); },
-    }, String(i + 1)))),
-    yes.length > 0 && shareBlock(yes)),
+    }, String(i + 1))))),
     check.length && el('div', { class: 'warn' }, el('strong', {}, t('check')), el('ul', {}, check.map(item))),
     no.length && el('details', { class: 'no' }, el('summary', {}, t('noteligible', { n: no.length })), el('ul', {}, no.map(item))),
   );
@@ -186,6 +168,23 @@ function applyLanguage() {
   renderResults();
   renderExam();
 }
+
+async function shareExam(exam, note) {
+  const lines = [name(exam), `${t('lastdate')}: ${date(exam.last_date)}`];
+  if (document.querySelector('.sample')) lines.unshift(t('sharesample'));
+  // The one-page preview has no address of its own for each exam, so it shares no link.
+  if (document.body.dataset.root !== undefined && location.protocol.startsWith('http')) lines.push(location.origin + location.pathname);
+  const text = lines.join('\n');
+  if (navigator.share) {
+    try { await navigator.share({ text }); return; } catch (error) { if (error.name === 'AbortError') return; }
+  }
+  try { await navigator.clipboard.writeText(text); note.textContent = t('copied'); } catch { note.textContent = t('copyfail'); }
+}
+
+document.getElementById('share')?.addEventListener('click', () => {
+  const id = document.querySelector('[data-exam]').dataset.exam;
+  shareExam(exams.find((x) => x.id === id), document.getElementById('sharenote'));
+});
 
 const remindForm = document.getElementById('remind');
 remindForm?.addEventListener('submit', async (event) => {

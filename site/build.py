@@ -144,6 +144,8 @@ def detail(e, site_key=""):
 <div id="actions">
   <a class="cta" href="{esc(e["apply_url"])}" rel="noopener">{t("apply")}<span class="beam" aria-hidden="true"></span></a>
   <div class="pair"><a class="ghost" href="{esc(e["notice_url"])}" rel="noopener">{t("notice")}</a><a class="ghost" href="last-date.ics" download="{esc(e["id"])}.ics">{t("calendar")}</a></div>
+  <button type="button" id="share" class="ghost share">{t("share")}</button>
+  <p id="sharenote" class="hint center" role="status"></p>
 </div>
 <p id="closed" class="pill" hidden data-i18n="closed">{esc(S["closed"][0])}</p>
 {t("checked_hand" if e.get("checked_by_hand") else "checked_auto", "p", "hint center", date_date=e["checked_on"])}
