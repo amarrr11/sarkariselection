@@ -186,6 +186,18 @@ def is_official(url):
     return parts.scheme == "https" and any(host == h or host.endswith("." + h) for h in official_hosts())
 
 
+def download(url):
+    """Fetches one notice PDF from an official site."""
+    request = urllib.request.Request(url, headers={"User-Agent": "SarkariSelectionBot/0.1"})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        if not is_official(response.geturl()):
+            raise ValueError("The link moved to a site that is not in sources.json.")
+        data = response.read(20_000_001)
+    if len(data) > 20_000_000 or not data.startswith(b"%PDF"):
+        raise ValueError("Not a PDF under 20 MB.")
+    return data
+
+
 def main(argv=None):
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("notice", help="a PDF file, or an https link on an official site")
@@ -201,13 +213,10 @@ def main(argv=None):
         url = path
         if not is_official(url):
             sys.exit("That link is not on one of the official sites in sources.json.")
-        request = urllib.request.Request(url, headers={"User-Agent": "SarkariSelectionBot/0.1"})
-        with urllib.request.urlopen(request, timeout=60) as response:
-            if not is_official(response.geturl()):
-                sys.exit("The link moved to a site that is not in sources.json.")
-            data = response.read(20_000_001)
-        if len(data) > 20_000_000 or not data.startswith(b"%PDF"):
-            sys.exit("Not a PDF under 20 MB.")
+        try:
+            data = download(url)
+        except ValueError as error:
+            sys.exit(str(error))
         path = pathlib.Path("notice.pdf")
         path.write_bytes(data)
 

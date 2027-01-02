@@ -18,7 +18,7 @@ Bank and insurance exam eligibility check, in English and Hindi. It currently us
 
 `python3 site/build.py data.json --production` refuses sample data.
 
-Not built yet: finding new notices automatically, the review form and email, and putting reader results on the site.
+Not built yet: the review form and email, and putting reader results on the site. **Find and read notices** looks for new notices twice a day (at most 5 read per run) once it is on `main`.
 
 ## Email reminders (not switched on)
 
